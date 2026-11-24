@@ -98,4 +98,5 @@ The workspace is not a Git repository, so exact commit hashes cannot be recorded
 - Dependencies pass `pip check`.
 - All applied moves use try/finally in the search engine.
 - Phase 0-5 core rule, BFS, search, GA and smoke pipeline code passes tests.
+- PvAI, tactical tests, round-robin runner, ablation runner, candidate-quality 50-position run, CSV audit tool and Git metadata have now been remediated.
 

@@ -17,21 +17,21 @@ Held-out benchmark and opponent results are recorded in `weights.json`. These nu
 
 | Match-up | Wins | Draws | Losses | Agent-perspective win-score rate |
 |---|---:|---:|---:|---:|
-| AI 1 vs Random | 25 | 0 | 25 | 50% |
-| AI 2 vs AI 1 | 22 | 0 | 28 | 44% |
-| AI 3 vs AI 2 | 24 | 1 | 25 | 49% |
+| AI 1 vs Random | 50 | 0 | 0 | 100% |
+| AI 2 vs AI 1 | 43 | 0 | 7 | 86% |
+| AI 3 vs AI 2 | 13 | 1 | 36 | 27% |
 | AI 3 vs AI 1 | 19 | 0 | 31 | 38% |
 | AI 4 vs AI 3 | 45 | 0 | 5 | 90% |
-| AI 4 vs AI 1 | 26 | 0 | 24 | 52% |
-| AI 4 vs Random | 25 | 0 | 25 | 50% |
-| AI 4 vs HO-1 | 35 | 0 | 15 | 70% |
-| AI 4 vs HO-2 | 23 | 0 | 27 | 46% |
+| AI 4 vs AI 1 | 41 | 0 | 9 | 82% |
+| AI 4 vs Random | 50 | 0 | 0 | 100% |
+| AI 4 vs HO-1 | 30 | 0 | 20 | 60% |
+| AI 4 vs HO-2 | 44 | 0 | 6 | 88% |
 
 The paired permutation result for AI 4 vs AI 3 was `p = 0.000030`. The paired result for AI 3 vs AI 1 was `p = 0.179028`.
 
 ## 5.4 Candidate Generator
 
-The candidate-versus-complete benchmark compared 10 sampled positions and reported 0 missed complete-generator best moves.
+The candidate-versus-complete benchmark compared 50 sampled positions and reported 0 missed complete-generator best moves.
 
 ## 5.5 Limitations
 

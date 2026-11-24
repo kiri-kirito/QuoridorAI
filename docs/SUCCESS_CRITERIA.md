@@ -26,3 +26,7 @@ The corrected paired rerun is in `results/ai3_ai1.csv`:
 
 H3 does not pass the suggested strength ordering threshold.
 
+## Baseline Sanity: AI 1 vs Random
+
+The corrected agent-perspective Phase 7 summary reports AI 1 at 100% against Random across 50 games, which passes the suggested 90% baseline-sanity threshold.
+

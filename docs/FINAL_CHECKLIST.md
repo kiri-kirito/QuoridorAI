@@ -15,13 +15,19 @@
 - [x] Candidate-quality benchmark
 - [x] Python 3.15.2 dependency setup
 - [x] Full unittest suite passing
+- [x] Minimal PvAI mode connected to Random, AI 3, and AI 4 agents
+- [x] PvAI AI-thinking label and 2-second AI move limit
+- [x] Tactical-position tests
+- [x] Round-robin runner
+- [x] Ablation runner
+- [x] 50-position candidate-quality benchmark
+- [x] Phase 7 CSV audit tool
+- [x] Git repository and remediation commit
 
 ## Missing or Incomplete
 
 - [ ] Random-search baseline full 480-candidate run
-- [ ] Round-robin and ablation runners
 - [ ] Human playtest
-- [ ] Working PvAI menu and background AI worker
 - [ ] Normal-opening exploratory experiments
 - [ ] Transposition table
 - [ ] Backup demo video and presentation slides
