@@ -1,0 +1,17 @@
+{
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "cpu_count": 8,
+  "games_per_matchup": 50,
+  "base_seed": 700000,
+  "depth_plies": 2,
+  "opening_mode": "randomized",
+  "move_generation": "candidate",
+  "k_candidates": 16,
+  "dependencies": {
+    "pygame-ce": "2.5.8",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  }
+}
