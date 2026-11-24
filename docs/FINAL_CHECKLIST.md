@@ -23,14 +23,18 @@
 - [x] 50-position candidate-quality benchmark
 - [x] Phase 7 CSV audit tool
 - [x] Git repository and remediation commit
+- [x] H4 held-out comparison runner
+- [x] Normal-opening experiment option
+- [x] Human playtest protocol
+- [x] Demo script and presentation outline
 
 ## Missing or Incomplete
 
 - [ ] Random-search baseline full 480-candidate run
-- [ ] Human playtest
+- [ ] Human playtest data (protocol is prepared)
 - [ ] Normal-opening exploratory experiments
 - [ ] Transposition table
-- [ ] Backup demo video and presentation slides
+- [ ] Backup demo video
 - [ ] Course-template report formatting
 
 ## Main Risks

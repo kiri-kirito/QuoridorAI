@@ -70,6 +70,7 @@ def run_matchup(
     base_seed: int,
     depth: int,
     output_path: str,
+    opening_mode: str = "randomized",
 ) -> list[dict]:
     rows = []
     paired = matchup_id in {"ai4_ai3", "ai3_ai1"}
@@ -105,7 +106,7 @@ def run_matchup(
                 agent_p1,
                 agent_p2,
                 seed=seed,
-                opening_mode="randomized",
+                opening_mode=opening_mode,
                 pair_id=pair_id,
             )
 
@@ -116,7 +117,7 @@ def run_matchup(
                 "game_id": game_index,
                 "pair_id": pair_id if pair_id is not None else "",
                 "seed": seed,
-                "opening_mode": "randomized",
+                "opening_mode": opening_mode,
                 "move_generation": "candidate",
                 "k_candidates": 16,
                 "depth_plies": depth,
@@ -217,6 +218,11 @@ def main() -> None:
         default="",
         help="Comma-separated matchup IDs; empty runs all match-ups",
     )
+    parser.add_argument(
+        "--opening-mode",
+        choices=("randomized", "normal"),
+        default="randomized",
+    )
     args = parser.parse_args()
 
     os.makedirs(args.results, exist_ok=True)
@@ -246,6 +252,7 @@ def main() -> None:
             args.base_seed,
             args.depth,
             output_path,
+            args.opening_mode,
         )
         all_rows.extend(rows)
         summaries[matchup_id] = summarize_matchup(rows, matchup_id)
@@ -286,7 +293,7 @@ def main() -> None:
         "games_per_matchup": args.games,
         "base_seed": args.base_seed,
         "depth_plies": args.depth,
-        "opening_mode": "randomized",
+        "opening_mode": args.opening_mode,
         "move_generation": "candidate",
         "k_candidates": 16,
     }
