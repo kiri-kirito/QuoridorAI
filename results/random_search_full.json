@@ -1,0 +1,76 @@
+{
+  "weights": [
+    1.0,
+    1.170258107188199,
+    0.9707306492799095,
+    6.20555398742804
+  ],
+  "fixed_w1": 1.0,
+  "depth_plies": 2,
+  "run_id": "random_search_480",
+  "selection_result": {
+    "win_score_rate": 0.875,
+    "path_adv": 0.3937,
+    "games": 48
+  },
+  "ranking_rule": "lexicographic: win_points, then path_adv, then -ind_id",
+  "opponent_pool": [
+    "ai1",
+    "ai3_default"
+  ],
+  "benchmark_opponents": [
+    "ai1",
+    "ai3_default"
+  ],
+  "heldout_opponent_types": [
+    "random",
+    "ai1_aggressive",
+    "ai3_path_only"
+  ],
+  "training_seeds": "generated randomly from seed 366",
+  "selection_seeds": "SELECTION_SEEDS",
+  "heldout_seeds": "HELDOUT_SEEDS",
+  "heldout_report": {
+    "benchmarks": {
+      "ai1": {
+        "win_score_rate": 0.76,
+        "wins": 38,
+        "draws": 0,
+        "losses": 12,
+        "games": 50
+      },
+      "ai3_default": {
+        "win_score_rate": 0.72,
+        "wins": 36,
+        "draws": 0,
+        "losses": 14,
+        "games": 50
+      }
+    },
+    "unseen_opponent_types": {
+      "random": {
+        "win_score_rate": 1.0,
+        "wins": 50,
+        "draws": 0,
+        "losses": 0,
+        "games": 50
+      },
+      "ai1_aggressive": {
+        "win_score_rate": 0.74,
+        "wins": 37,
+        "draws": 0,
+        "losses": 13,
+        "games": 50
+      },
+      "ai3_path_only": {
+        "win_score_rate": 0.8,
+        "wins": 40,
+        "draws": 0,
+        "losses": 10,
+        "games": 50
+      }
+    }
+  },
+  "total_candidates_evaluated": 480,
+  "total_elapsed_seconds": 31749.98
+}

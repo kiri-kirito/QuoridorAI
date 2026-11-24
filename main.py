@@ -1,4 +1,4 @@
-"""QuoriGen AI — main entry point.
+"""QuoridorAI — main entry point.
 
 Launches the Pygame interface for playing Quoridor.
 """
@@ -18,8 +18,8 @@ from interface.ai_worker import choose_ai_move
 
 def run_game():
     pygame.init()
-    pygame.display.set_caption("QuoriGen AI — Quoridor")
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    pygame.display.set_caption("QuoridorAI")
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.RESIZABLE)
     clock = pygame.time.Clock()
 
     renderer = BoardRenderer(screen)
@@ -36,6 +36,18 @@ def run_game():
     while running:
         dt = clock.tick(60)
 
+        # Handle window resize: keep aspect ratio, letterbox
+        current_size = screen.get_size()
+        if current_size != (SCREEN_WIDTH, SCREEN_HEIGHT):
+            # Create a render surface at native resolution, then scale
+            render_surface = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+        else:
+            render_surface = screen
+
+        # Update renderer and menu surface to render_surface
+        renderer.surface = render_surface
+        menu.surface = render_surface
+
         # -----------------------------
         # 1. Menu State
         # -----------------------------
@@ -43,6 +55,9 @@ def run_game():
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+                if event.type == pygame.VIDEORESIZE:
+                    screen = pygame.display.set_mode(event.size, pygame.RESIZABLE)
+                    continue
                 action = menu.handle_event(event)
                 if action == "start":
                     # Initialize game with selected starting player
@@ -59,13 +74,22 @@ def run_game():
                     running = False
 
             menu.draw()
+
+            if render_surface is not screen:
+                scaled = pygame.transform.smoothscale(render_surface, screen.get_size())
+                screen.blit(scaled, (0, 0))
+
             pygame.display.flip()
             continue
 
         # -----------------------------
         # 2. Playing State
         # -----------------------------
-        mx, my = pygame.mouse.get_pos()
+        # Map mouse to native coords if window was resized
+        raw_mx, raw_my = pygame.mouse.get_pos()
+        sw, sh = screen.get_size()
+        mx = int(raw_mx * SCREEN_WIDTH / sw)
+        my = int(raw_my * SCREEN_HEIGHT / sh)
 
         # Compute hover wall preview
         hover_anchor = controller.get_wall_anchor_at_pos(mx, my, controller.wall_orientation)
@@ -80,6 +104,19 @@ def run_game():
             if event.type == pygame.QUIT:
                 running = False
                 break
+
+            if event.type == pygame.VIDEORESIZE:
+                screen = pygame.display.set_mode(event.size, pygame.RESIZABLE)
+                continue
+
+            # Remap mouse events to native resolution
+            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION):
+                ex, ey = event.pos
+                native_pos = (int(ex * SCREEN_WIDTH / sw), int(ey * SCREEN_HEIGHT / sh))
+                event = pygame.event.Event(event.type, {
+                    **{k: v for k, v in event.__dict__.items() if k != 'pos'},
+                    'pos': native_pos,
+                })
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
@@ -105,14 +142,18 @@ def run_game():
             and not ai_thinking
         ):
             ai_thinking = True
-            controller.status_message = "AI thinking..."
+            controller.status_message = "AI is thinking..."
             renderer.draw(
                 state=engine.state,
                 legal_pawns=get_legal_pawn_moves(engine.state),
                 hover_wall=None,
                 is_wall_valid=False,
                 status_message=controller.status_message,
+                game_mode=menu.selected_mode,
             )
+            if render_surface is not screen:
+                scaled = pygame.transform.smoothscale(render_surface, screen.get_size())
+                screen.blit(scaled, (0, 0))
             pygame.display.flip()
             pygame.event.pump()
 
@@ -134,7 +175,12 @@ def run_game():
             hover_wall=hover_wall,
             is_wall_valid=is_hover_valid,
             status_message=controller.status_message,
+            game_mode=menu.selected_mode,
         )
+
+        if render_surface is not screen:
+            scaled = pygame.transform.smoothscale(render_surface, screen.get_size())
+            screen.blit(scaled, (0, 0))
 
         pygame.display.flip()
 
@@ -143,7 +189,7 @@ def run_game():
 
 
 def main():
-    """Start the QuoriGen AI game."""
+    """Start QuoridorAI."""
     run_game()
 
 
