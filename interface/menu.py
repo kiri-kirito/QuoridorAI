@@ -78,7 +78,6 @@ class GameMenu:
         self.rect_diff_hard = pygame.Rect(0, 0, 0, 0)
         self.rect_start_btn = pygame.Rect(0, 0, 0, 0)
         self.rect_btn_exit = pygame.Rect(0, 0, 0, 0)
-        self.rect_btn_settings = pygame.Rect(0, 0, 0, 0)
 
     def draw(self):
         """Draw complete luxury home menu frame."""
@@ -263,14 +262,7 @@ class GameMenu:
         """Settings gear icon and Exit 'X' icon buttons."""
         mx, my = pygame.mouse.get_pos()
 
-        # Settings Button
-        self.rect_btn_settings = pygame.Rect(SCREEN_WIDTH - 96, 20, 32, 32)
-        is_h_set = self.rect_btn_settings.collidepoint(mx, my)
-        bg_set = (30, 42, 65) if is_h_set else (18, 25, 42)
-        pygame.draw.circle(self.surface, bg_set, self.rect_btn_settings.center, 16)
-        pygame.draw.circle(self.surface, COLOR_GOLD_FRAME, self.rect_btn_settings.center, 16, width=1)
-        self._draw_mini_gear(self.rect_btn_settings.centerx, self.rect_btn_settings.centery)
-
+      
         # Exit 'X' Button
         self.rect_btn_exit = pygame.Rect(SCREEN_WIDTH - 52, 20, 32, 32)
         is_h_exit = self.rect_btn_exit.collidepoint(mx, my)
@@ -284,17 +276,6 @@ class GameMenu:
         x_col = (255, 120, 120) if is_h_exit else COLOR_TEXT_MUTED
         pygame.draw.line(self.surface, x_col, (ecx - 5, ecy - 5), (ecx + 5, ecy + 5), 2)
         pygame.draw.line(self.surface, x_col, (ecx - 5, ecy + 5), (ecx + 5, ecy - 5), 2)
-
-    def _draw_mini_gear(self, cx: int, cy: int):
-        """Draw small golden gear icon."""
-        pygame.draw.circle(self.surface, COLOR_GOLD_LIGHT, (cx, cy), 6, width=2)
-        for angle in range(0, 360, 45):
-            rad = math.radians(angle)
-            x1 = cx + int(math.cos(rad) * 6)
-            y1 = cy + int(math.sin(rad) * 6)
-            x2 = cx + int(math.cos(rad) * 9)
-            y2 = cy + int(math.sin(rad) * 9)
-            pygame.draw.line(self.surface, COLOR_GOLD_LIGHT, (x1, y1), (x2, y2), 2)
 
     # ── 5. Central Floating Card ──────────────────────────────────────
     def _draw_central_card(self):
